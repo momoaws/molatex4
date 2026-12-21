@@ -1,0 +1,16 @@
+[
+  {"capability":"code","source":"github:momoaws/molatex-cloud-studio (TanStack Start, Lovable template)","outcome":"migrate","status":"pending","next_action":"copy app code into this project and build"},
+  {"capability":"schema","source":"drizzle/migrations 0000-0002 (profiles, projects, project_shares, project_comments, project_versions)","outcome":"migrate","status":"pending","next_action":"recreate in this project's Lovable Cloud"},
+  {"capability":"records","source":"source Lovable Cloud database (no export in repository)","outcome":"migrate","status":"pending","next_action":"user provides CSV/JSON export of the application tables, or skips"},
+  {"capability":"auth identities","source":"source Lovable Cloud email + password accounts (no export in repository)","outcome":"migrate","status":"pending","next_action":"user provides user export (emails, original IDs), or skips"},
+  {"capability":"authorization","source":"row-level policies and sharing by invited email in the source migrations","outcome":"migrate","status":"pending","next_action":"apply policies and verify"},
+  {"capability":"uploaded file bytes","source":"to be confirmed from call sites (source notes say images are inline data URLs in rows)","outcome":"not_applicable","status":"pending","next_action":"confirm no storage bucket use"},
+  {"capability":"external providers: AI with visitor-provided keys (browser calls)","source":"src/services/ai.ts, src/services/gemini.ts","outcome":"preserve","status":"pending","next_action":"copy unchanged"},
+  {"capability":"external providers: Crossref","source":"src/services/citations.ts","outcome":"preserve","status":"pending","next_action":"copy unchanged"},
+  {"capability":"external providers: LaTeX PDF service","source":"src/services/pdf.ts","outcome":"preserve","status":"pending","next_action":"copy unchanged"},
+  {"capability":"realtime (project change notice, presence)","source":"src/services/cloud.ts, src/services/presence.ts, migrations 0001-0002","outcome":"migrate","status":"pending","next_action":"apply trigger and policy"},
+  {"capability":"public endpoints, callbacks, webhooks, schedules","source":"to be confirmed from src/routes and server functions","outcome":"not_applicable","status":"pending","next_action":"confirm none exist"},
+  {"capability":"secrets","source":"only public backend values in .env","outcome":"not_applicable","status":"pending","next_action":"replace with this project's own values"},
+  {"capability":"cutover","source":"old published app","outcome":"user decision","status":"pending","next_action":"user publishes this project when ready"},
+  {"capability":"verification","source":"tests + running app","outcome":"pending","status":"pending","next_action":"run tests, build and exercise the running app"}
+]
