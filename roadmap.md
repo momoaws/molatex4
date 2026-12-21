@@ -29,10 +29,10 @@
 
 - [x] 1. Umzug in einem Klick: Prism- oder Overleaf-Export hochladen wird sofort ein Projekt; Seite „Prism schließt – hier weiterschreiben“ unter /umzug (PDF-/EPS-Abbildungen werden noch nicht übernommen; ein echter Prism-Export lag nicht zum Testen vor).
 - [x] 2. Echtes PDF: „PDF herunterladen“ übersetzt das Projekt mit echtem LaTeX über den externen Dienst latex.ytotech.com (Einwilligung vor dem ersten Mal). Offen: Die Vorschau im Editor ist weiterhin die Browser-Annäherung; PDF-/EPS-Abbildungen fehlen; Datenschutz/Standort des Dienstes ungeprüft.
-- [ ] 3. Eingebaute KI ohne eigenen Schlüssel; eigener Schlüssel bleibt als Option.
-- [ ] 4. Zusammenarbeit wie Google Docs: Anwesenheit und Live-Cursor, Kommentare am Rand, Versionsverlauf mit Wiederherstellen, Passwort vergessen, automatische Einladungs-E-Mails (wartet auf Absender-Domain).
-- [ ] 5. Literatur: Zotero-Anbindung, arXiv- und PubMed-Suche neben Crossref, Prüfung, ob jede zitierte Quelle existiert.
-- [ ] 6. Deutsch als erste Sprache, Vorlagen für deutsche Hochschulen, Daten in der EU als Argument.
+- [ ] 3. Eingebaute KI ohne eigenen Schlüssel (Konto nötig, 40 Fragen pro Person und Tag); eigener Schlüssel bleibt als Option. Gebaut, aber im laufenden Studio noch nicht ausprobiert.
+- [ ] 4. Zusammenarbeit wie Google Docs: Anwesenheit und Live-Cursor, Kommentare, Versionsverlauf mit Wiederherstellen, Passwort vergessen sind gebaut, aber noch nicht mit zwei Konten ausprobiert. Automatische Einladungs-E-Mails warten auf eine Absender-Domain.
+- [ ] 5. Literatur: Zotero-Import, arXiv- und PubMed-Suche neben Crossref, Prüfung jeder Quelle gegen Crossref und arXiv. Gebaut, aber noch nicht live ausprobiert; Tests fehlen.
+- [ ] 6. Vorlagen für deutsche Hochschulen (Bachelor, Master, Dissertation, Hausarbeit, Exposé) gebaut, noch nicht ausprobiert. Offen: Aussage „Daten in der EU“ (der Standort der Dienste ist nicht geprüft) und restliche englische Texte.
 
 ## Boundaries
 

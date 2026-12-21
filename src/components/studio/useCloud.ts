@@ -365,7 +365,7 @@ export function useCloud(options: {
       .channel(`project:${projectId}`, { config: { private: true } })
       .on("broadcast", { event: "saved" }, () => checkRemote())
       .on("broadcast", { event: "presence" }, (message) =>
-        signalRef.current?.("presence", message.payload),
+        signalRef.current?.("presence", message["payload"]),
       )
       .on("broadcast", { event: "comment" }, () => signalRef.current?.("comment", null))
       .subscribe((state) => {

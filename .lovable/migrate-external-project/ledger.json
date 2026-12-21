@@ -1,6 +1,6 @@
 [
-  {"capability":"code","source":"github:momoaws/molatex-cloud-studio (TanStack Start, Lovable template)","outcome":"migrate","status":"pending","next_action":"copy app code into this project and build"},
-  {"capability":"schema","source":"drizzle/migrations 0000-0002 (profiles, projects, project_shares, project_comments, project_versions)","outcome":"migrate","status":"pending","next_action":"recreate in this project's Lovable Cloud"},
+  {"capability":"code","source":"github:momoaws/molatex-cloud-studio (TanStack Start, Lovable template)","outcome":"migrate","status":"verified","next_action":null},
+  {"capability":"schema","source":"drizzle/migrations 0000-0002 (profiles, projects, project_shares, project_comments, project_versions)","outcome":"migrate","status":"migrated_unverified","next_action":"migrations 0000-0002 applied unchanged; not exercised in the running app"},
   {"capability":"records","source":"source Lovable Cloud database (no export in repository)","outcome":"migrate","status":"pending","next_action":"user provides CSV/JSON export of the application tables, or skips"},
   {"capability":"auth identities","source":"source Lovable Cloud email + password accounts (no export in repository)","outcome":"migrate","status":"pending","next_action":"user provides user export (emails, original IDs), or skips"},
   {"capability":"authorization","source":"row-level policies and sharing by invited email in the source migrations","outcome":"migrate","status":"pending","next_action":"apply policies and verify"},

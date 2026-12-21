@@ -180,7 +180,7 @@ export function loadAiConfig(): AiConfig {
 
 export function saveAiConfig(config: AiConfig): void {
   try {
-    if (Object.keys(config.keys).length || config.provider !== BUILTIN) localStorage.setItem(GEMINI_STORAGE_KEY, JSON.stringify(config));
+    if (Object.keys(config.keys).length) localStorage.setItem(GEMINI_STORAGE_KEY, JSON.stringify(config));
     else localStorage.removeItem(GEMINI_STORAGE_KEY);
   } catch {
     /* The key still works for this visit. */
