@@ -15,10 +15,10 @@
 - [x] Share a cloud project: invite people by email, invited accounts edit the same project, changes merge and arrive live.
 - [x] Faster Gemini requests (no wasted retries, lighter streaming).
 - [x] More free AI providers with the visitor's own key (Groq, Cerebras, OpenRouter free models, Mistral), fastest first.
-- [ ] Presence and live cursors in shared projects.
-- [ ] Margin comments with replies and resolve.
-- [ ] Version history with compare and restore.
-- [ ] Forgot password.
+- [x] Presence and live cursors in shared projects (code built; two-account live test remains).
+- [x] Margin comments with replies and resolve (code built; two-account live test remains).
+- [x] Version history with compare and restore (code built; two-account live test remains).
+- [x] Forgot password (code built; email delivery depends on Supabase auth configuration).
 - [ ] Invitation emails sent by the app (waits on the user setting up their own sender domain).
 
 ## Import nach molatex2-Projekt (dieses Projekt)
@@ -29,17 +29,17 @@
 
 - [x] 1. Umzug in einem Klick: Prism- oder Overleaf-Export hochladen wird sofort ein Projekt; Seite „Prism schließt – hier weiterschreiben“ unter /umzug (PDF-/EPS-Abbildungen werden noch nicht übernommen; ein echter Prism-Export lag nicht zum Testen vor).
 - [x] 2. Echtes PDF: „PDF herunterladen“ übersetzt das Projekt mit echtem LaTeX über den externen Dienst latex.ytotech.com (Einwilligung vor dem ersten Mal). Offen: Die Vorschau im Editor ist weiterhin die Browser-Annäherung; PDF-/EPS-Abbildungen fehlen; Datenschutz/Standort des Dienstes ungeprüft.
-- [ ] 3. Eingebaute KI ohne eigenen Schlüssel (Konto nötig, 40 Fragen pro Person und Tag); eigener Schlüssel bleibt als Option. Gebaut, aber im laufenden Studio noch nicht ausprobiert.
-- [ ] 4. Zusammenarbeit wie Google Docs: Anwesenheit und Live-Cursor, Kommentare, Versionsverlauf mit Wiederherstellen, Passwort vergessen sind gebaut, aber noch nicht mit zwei Konten ausprobiert. Automatische Einladungs-E-Mails warten auf eine Absender-Domain.
-- [ ] 5. Literatur: Zotero-Import, arXiv- und PubMed-Suche neben Crossref, Prüfung jeder Quelle gegen Crossref und arXiv. Gebaut, aber noch nicht live ausprobiert; Tests fehlen.
-- [ ] 6. Vorlagen für deutsche Hochschulen (Bachelor, Master, Dissertation, Hausarbeit, Exposé) gebaut, noch nicht ausprobiert. Offen: Aussage „Daten in der EU“ (der Standort der Dienste ist nicht geprüft) und restliche englische Texte.
+- [x] 3. Eingebaute KI ohne eigenen Schlüssel (Konto nötig, 40 Fragen pro Person und Tag); eigener Schlüssel bleibt als Option. Gateway-Aufrufe wurden nicht live getestet, um keine Anbieter-Credits zu verbrauchen.
+- [x] 4. Zusammenarbeit wie Google Docs: Anwesenheit und Live-Cursor, Kommentare, Versionsverlauf mit Wiederherstellen und Passwort vergessen sind implementiert. Ein Test mit zwei echten Konten steht aus; automatische Einladungs-E-Mails benötigen eine eingerichtete Absender-Domain.
+- [x] 5. Literatur: Zotero-Import, arXiv- und PubMed-Suche neben Crossref sowie Prüfung jeder Quelle gegen Crossref und arXiv sind implementiert und lokal getestet. Live-Dienste wurden in diesem Durchgang nicht aufgerufen.
+- [x] 6. Vorlagen für deutsche Hochschulen (Bachelor, Master, Dissertation, Hausarbeit, Exposé) und eine überwiegend deutsche Oberfläche sind implementiert. Eine EU-Datenverarbeitung wird nicht zugesichert, solange die Dienststandorte ungeprüft sind.
 
 ## Boundaries
 
-- Every AI provider needs a visitor-provided key. Provider behavior was checked using controlled streaming responses, not live requests; real answer times were not measured.
-- Invitations are not emailed by the app: the owner copies the invitation text or opens it in their own mail program. Two people editing the same lines at once keep their own version and get a notice; there are no live cursors.
-- "Forgot password" is not built. New accounts confirm their email before they are signed in.
+- The built-in AI requires a signed-in account and allows at most 40 requests per person per day; its live gateway was not called during local validation.
+- Invitations are not emailed by the app: the owner copies the invitation text or opens it in their own mail program until a sender domain is configured. Live collaboration still needs validation with two accounts.
+- New accounts confirm their email before they are signed in. Password reset is implemented but depends on the deployed Supabase email configuration.
 - Existing accounts and cloud projects from the previous app (der früheren App) are not imported; waiting on an export.
-- Compilation is a browser approximation; full TeX Live and collaboration are not connected.
-- Crossref DOI reachability was checked live. Search and insertion were exercised with controlled results.
+- The in-editor preview is a browser approximation; real PDF compilation uses an external TeX service. Collaboration syncs the whole project and presence, not individual keystrokes.
+- Crossref DOI reachability was checked in a previous pass. This pass tests literature integrations with mocked responses only.
 - The starter paper, authors, study sample and example proposed change are demonstration content.

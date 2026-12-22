@@ -253,7 +253,7 @@ export async function checkSource(entry: BibEntry): Promise<SourceCheck> {
   }));
   const first = judgeTitle(title, candidates);
   if (first.status === "bestätigt") return first;
-  const preprints = await searchArxiv({ data: { query: title } }).catch(() => []);
+  const preprints = await searchArxiv({ data: { query: title } });
   return judgeTitle(title, [
     ...candidates,
     ...preprints.map((item) => ({ title: item.title, register: "arXiv" })),

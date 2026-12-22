@@ -198,7 +198,10 @@ export async function streamChat(options: ChatOptions): Promise<void> {
  * counts the question against their daily allowance.
  */
 export async function streamBuiltin(
-  options: Omit<ChatOptions, "provider" | "apiKey" | "model"> & { token: string },
+  options: Omit<ChatOptions, "provider" | "apiKey" | "model"> & {
+    token: string;
+    onRequestsLeft?: (left: number) => void;
+  },
 ): Promise<void> {
   const response = await fetch("/api/chat", {
     method: "POST",
@@ -218,6 +221,12 @@ export async function streamBuiltin(
         ? problem.message
         : `Die eingebaute KI ist gerade nicht erreichbar (${response.status}).`,
     );
+  }
+  const quota = response.headers.get("x-ai-requests-left");
+  if (quota !== null) {
+    const left = Number(quota);
+    if (Number.isInteger(left) && left >= 0 && left <= BUILTIN_DAILY_LIMIT)
+      options.onRequestsLeft?.(left);
   }
   const reader = response.body.getReader();
   const decoder = new TextDecoder();

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { chatModels, streamChat } from "../services/ai";
+import { chatModels, streamBuiltin, streamChat } from "../services/ai";
 import { thinkingOrder } from "../services/gemini";
 
 describe("AI providers", () => {
@@ -69,6 +69,45 @@ describe("AI providers", () => {
     expect(calls[0]?.body["max_tokens"]).toBe(2048);
     expect(calls[0]?.body["messages"]).toHaveLength(9); // system + last 8
     expect(seen).toEqual(["Hal", "Hallo"]);
+  });
+
+  it("reports the server-enforced built-in daily allowance without another request", async () => {
+    globalThis.fetch = async () =>
+      new Response("Hallo", {
+        headers: { "x-ai-requests-left": "17" },
+      });
+    const seen: string[] = [];
+
+    await streamBuiltin({
+      token: "test-token",
+      mode: "Co-Autor",
+      messages: [{ role: "user", content: "Hi" }],
+      files: {},
+      image: null,
+      signal: new AbortController().signal,
+      onToken: () => {},
+      onRequestsLeft: (left) => seen.push(String(left)),
+    });
+
+    expect(seen).toEqual(["17"]);
+  });
+
+  it("does not mistake a missing quota header for an exhausted allowance", async () => {
+    globalThis.fetch = async () => new Response("Hallo");
+    const seen: number[] = [];
+
+    await streamBuiltin({
+      token: "test-token",
+      mode: "Co-Autor",
+      messages: [{ role: "user", content: "Hi" }],
+      files: {},
+      image: null,
+      signal: new AbortController().signal,
+      onToken: () => {},
+      onRequestsLeft: (left) => seen.push(left),
+    });
+
+    expect(seen).toEqual([]);
   });
 
   it("starts Gemini with the thinking setting the model accepts, so no request is wasted", () => {

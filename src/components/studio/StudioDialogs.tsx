@@ -42,12 +42,15 @@ import { checkSource, scanCitations, verifyDoi, type SourceCheck } from "@/servi
 import { parseBib } from "@/services/bibliography";
 import { TEMPLATES, type Template } from "@/services/templates";
 import type { CompiledDocument } from "@/services/compiler";
+import { builtinRequestsLeftToday } from "@/services/ai-usage";
 export function StudioDialogs(p: {
   dialog: string | null;
   onClose: () => void;
   files: Record<string, string>;
   document: CompiledDocument;
   ai: AiConfig;
+  builtinRequestsLeft: number | null;
+  onBuiltinRequestsLeft: (left: number | null) => void;
   onConfig: (config: AiConfig) => void;
   onNewFile: (name: string) => void;
   onExport: () => void;
@@ -110,6 +113,11 @@ export function StudioDialogs(p: {
   const [format, setFormat] = useState("IEEE");
   const [consent, setConsent] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [quotaStatus, setQuotaStatus] = useState<
+    "idle" | "loading" | "signed-out" | "ready" | "error"
+  >("idle");
+  const [quotaError, setQuotaError] = useState("");
+  const onBuiltinRequestsLeft = p.onBuiltinRequestsLeft;
   useEffect(() => {
     if (p.dialog === "settings") {
       setChoice(p.ai.provider);
@@ -121,6 +129,31 @@ export function StudioDialogs(p: {
       setConfirmReset(false);
     }
   }, [p.dialog, p.ai]);
+  useEffect(() => {
+    if (p.dialog !== "settings" || choice !== BUILTIN) return;
+    let current = true;
+    setQuotaStatus("loading");
+    setQuotaError("");
+    void builtinRequestsLeftToday()
+      .then((left) => {
+        if (!current) return;
+        onBuiltinRequestsLeft(left);
+        setQuotaStatus(left === null ? "signed-out" : "ready");
+      })
+      .catch((error: unknown) => {
+        if (!current) return;
+        setQuotaError(
+          error instanceof Error ? error.message : "Das KI-Tageskontingent konnte nicht geladen werden.",
+        );
+        setQuotaStatus("error");
+      });
+    return () => {
+      current = false;
+    };
+  }, [p.dialog, choice, onBuiltinRequestsLeft]);
+  useEffect(() => {
+    if (p.builtinRequestsLeft !== null) setQuotaStatus("ready");
+  }, [p.builtinRequestsLeft]);
   const loadModels = async () => {
     setLoading(true);
     setError("");
@@ -216,6 +249,17 @@ export function StudioDialogs(p: {
                       Sofort nutzbar mit einem kostenlosen Konto, bis zu {BUILTIN_DAILY_LIMIT} Fragen
                       pro Tag. Wer mehr braucht oder einen bestimmten Anbieter möchte, verbindet in
                       den anderen Reitern einen eigenen Schlüssel.
+                    </p>
+                    <p aria-live="polite">
+                      {quotaStatus === "loading"
+                        ? "Tageskontingent wird geladen …"
+                        : quotaStatus === "ready" && p.builtinRequestsLeft !== null
+                          ? `Heute noch ${p.builtinRequestsLeft} von ${BUILTIN_DAILY_LIMIT} Fragen verfügbar.`
+                          : quotaStatus === "signed-out"
+                            ? "Melde dich an, um die eingebaute KI und dein Tageskontingent zu nutzen."
+                            : quotaStatus === "error"
+                              ? quotaError
+                              : `Tageslimit: ${BUILTIN_DAILY_LIMIT} Fragen pro Konto.`}
                     </p>
                     <p>
                       Beim Senden gehen die aktivierten Kontextdateien, die Gesprächsnachrichten und
@@ -407,8 +451,8 @@ export function StudioDialogs(p: {
                 <strong>Dein Projekt gehört dir</strong>
                 <p>
                   Ohne Anmeldung liegt dein Paper nur lokal in diesem Browser, mit Konto zusätzlich
-                  in deiner Cloud. Der ZIP-Export sichert es unabhängig davon. Zusammenarbeit per
-                  Link ist in dieser Version nicht enthalten.
+                  in deiner Cloud. Der ZIP-Export sichert es unabhängig davon. Einladungen für
+                  gemeinsame Cloud-Projekte verwaltest du über „Teilen“.
                 </p>
               </div>
             </div>

@@ -148,6 +148,7 @@ export default function Workspace() {
   const [mode, setMode] = useState(saved?.mode ?? DEFAULT_MODE);
   const [messages, setMessages] = useState<Message[]>(saved?.messages ?? []);
   const [busy, setBusy] = useState(false);
+  const [builtinRequestsLeft, setBuiltinRequestsLeft] = useState<number | null>(null);
   const [ai, setAi] = useState(loadAiConfig);
   const builtin = ai.provider === BUILTIN;
   const provider = ai.provider === BUILTIN ? null : ai.provider;
@@ -534,7 +535,12 @@ export default function Workspace() {
         },
       };
       if (provider) await streamChat({ ...request, provider, apiKey, model });
-      else await streamBuiltin({ ...request, token });
+      else
+        await streamBuiltin({
+          ...request,
+          token,
+          onRequestsLeft: setBuiltinRequestsLeft,
+        });
       if (frame) window.cancelAnimationFrame(frame);
       show();
     } catch (error) {
@@ -947,6 +953,8 @@ export default function Workspace() {
         files={files}
         document={compiled}
         ai={ai}
+        builtinRequestsLeft={builtinRequestsLeft}
+        onBuiltinRequestsLeft={setBuiltinRequestsLeft}
         onConfig={(next) => {
           setAi(next);
           saveAiConfig(next);
